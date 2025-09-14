@@ -1,0 +1,145 @@
+### 1. Проверка здоровья API
+GET http://localhost:5001/health
+
+### 2. Информация о API
+GET http://localhost:5001/
+
+### 3. Регистрация первого пользователя
+POST http://localhost:5001/register
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "password123"
+}
+
+### 4. Регистрация второго пользователя
+POST http://localhost:5001/register
+Content-Type: application/json
+
+{
+  "email": "user2@example.com",
+  "password": "password123"
+}
+
+### 5. Вход первого пользователя
+POST http://localhost:5001/login
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "password123"
+}
+
+### 6. Вход второго пользователя
+POST http://localhost:5001/login
+Content-Type: application/json
+
+{
+  "email": "user2@example.com",
+  "password": "password123"
+}
+
+### 7. Создание объявления пользователем 1
+POST http://localhost:5001/ads
+Content-Type: application/json
+Authorization: Bearer {{user1_token}}
+
+{
+  "title": "Продам автомобиль",
+  "description": "Отличное состояние, 2020 год, пробег 50000 км"
+}
+
+### 8. Создание второго объявления пользователем 1
+POST http://localhost:5001/ads
+Content-Type: application/json
+Authorization: Bearer {{user1_token}}
+
+{
+  "title": "Сниму квартиру",
+  "description": "Ищу 2-х комнатную квартиру в центре города"
+}
+
+### 9. Создание объявления пользователем 2
+POST http://localhost:5001/ads
+Content-Type: application/json
+Authorization: Bearer {{user2_token}}
+
+{
+  "title": "Продам ноутбук",
+  "description": "Игровой ноутбук, 2022 год, отличное состояние"
+}
+
+### 10. Получение всех объявлений
+GET http://localhost:5001/ads
+
+### 11. Получение конкретного объявления
+GET http://localhost:5001/ads/1
+
+### 12. Обновление объявления владельцем
+PUT http://localhost:5001/ads/1
+Content-Type: application/json
+Authorization: Bearer {{user1_token}}
+
+{
+  "title": "Продам автомобиль (ОБНОВЛЕНО)",
+  "description": "Отличное состояние, 2020 год, пробег 50000 км, полный комплект"
+}
+
+### 13. Попытка обновления чужого объявления
+PUT http://localhost:5001/ads/3
+Content-Type: application/json
+Authorization: Bearer {{user1_token}}
+
+{
+  "title": "Попытка изменить чужое объявление",
+  "description": "Это должно вернуть ошибку 403"
+}
+
+### 14. Получение профиля пользователя
+GET http://localhost:5001/profile
+Authorization: Bearer {{user1_token}}
+
+### 15. Пагинация объявлений
+GET http://localhost:5001/ads/paginated?page=1&per_page=2
+
+### 16. Поиск объявлений
+GET http://localhost:5001/ads/search?q=автомобиль
+
+### 17. Попытка удаления чужого объявления
+DELETE http://localhost:5001/ads/3
+Authorization: Bearer {{user1_token}}
+
+### 18. Удаление своего объявления
+DELETE http://localhost:5001/ads/1
+Authorization: Bearer {{user1_token}}
+
+### 19. Проверка удаления
+GET http://localhost:5001/ads
+
+### 20. Попытка создания объявления без авторизации
+POST http://localhost:5001/ads
+Content-Type: application/json
+
+{
+  "title": "Без авторизации",
+  "description": "Это должно вернуть ошибку 401"
+}
+
+### 21. Попытка входа с неверными данными
+POST http://localhost:5001/login
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "wrongpassword"
+}
+
+### 22. Попытка регистрации существующего пользователя
+POST http://localhost:5001/register
+Content-Type: application/json
+
+{
+  "email": "user1@example.com",
+  "password": "password123"
+}
